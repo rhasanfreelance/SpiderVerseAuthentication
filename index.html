@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NEXUS // Multiverse Access</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Bangers&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a0510;
+        --paper: #f5eee0;
+        --pink: #ff2e88;
+        --pink-dim: #b3145c;
+        --cyan: #00e5ff;
+        --cyan-dim: #0090a8;
+        --yellow: #ffe600;
+        --violet: #7b2ff7;
+        --dim-accent: var(--pink);
+        --dim-accent2: var(--cyan);
+        --panel-shadow: 10px 10px 0 rgba(0, 0, 0, 0.9);
+        --glitch-speed: 0.55s;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: var(--ink);
+        overflow: hidden;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* ===================== BACKGROUND — HALFTONE MULTIVERSE ===================== */
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 46, 136, 0.35),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(0, 229, 255, 0.3),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 50% 100%,
+            rgba(123, 47, 247, 0.25),
+            transparent 50%
+          ),
+          var(--ink);
+        transition: filter 1s ease;
+      }
+      .bg::before {
+        content: "";
+        position: absolute;
+        inset: -50%;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.16) 1.6px,
+          transparent 1.7px
+        );
+        background-size: 16px 16px;
+        animation: driftDots 40s linear infinite;
+        mix-blend-mode: screen;
+        opacity: 0.5;
+      }
+      .bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          115deg,
+          transparent 0 38px,
+          rgba(255, 255, 255, 0.025) 38px 40px
+        );
+      }
+      @keyframes driftDots {
+        from {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        to {
+          transform: translate(-200px, -160px) rotate(8deg);
+        }
+      }
+
+      /* speed / portal lines radiating from center, comic burst style */
+      .portal-lines {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.35;
+      }
+      .portal-lines svg {
+        width: 160vmax;
+        height: 160vmax;
+        animation: spinSlow 90s linear infinite;
+      }
+      @keyframes spinSlow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ===================== STAGE ===================== */
+      .stage {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1800px;
+      }
+
+      .rig {
+        position: relative;
+        width: min(920px, 92vw);
+        height: min(560px, 88vh);
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        background: var(--paper);
+        box-shadow: var(--panel-shadow);
+        clip-path: polygon(0 0, 100% 0, 100% 96%, 97% 100%, 3% 100%, 0 94%);
+        animation: slamIn 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+        transform-style: preserve-3d;
+      }
+      @keyframes slamIn {
+        0% {
+          opacity: 0;
+          transform: scale(1.5) rotate(-4deg);
+          filter: blur(6px);
+        }
+        60% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+          filter: blur(0);
+        }
+      }
+
+      /* halftone ink texture overlay across whole rig */
+      .rig::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background-image: radial-gradient(
+          circle,
+          rgba(0, 0, 0, 0.06) 1px,
+          transparent 1.1px
+        );
+        background-size: 5px 5px;
+        mix-blend-mode: multiply;
+      }
+
+      /* ===================== LEFT — BRAND / COMIC PANEL ===================== */
+      .brand {
+        position: relative;
+        background: linear-gradient(155deg, var(--dim-accent) 0%, #1a0a24 65%);
+        color: var(--paper);
+        padding: 44px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+        transition: background 1.1s ease;
+      }
+      .brand::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.5) 1.4px,
+          transparent 1.5px
+        );
+        background-size: 10px 10px;
+        opacity: 0.12;
+        mix-blend-mode: overlay;
+      }
+
+      .glyph {
+        font-family: "Bangers", cursive;
+        font-size: 15px;
+        letter-spacing: 3px;
+        color: var(--yellow);
+        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+      }
+
+      .word-burst {
+        position: absolute;
+        font-family: "Bangers", cursive;
+        color: var(--yellow);
+        opacity: 0.9;
+        text-shadow: 2px 2px 0 #000;
+        transform: rotate(-8deg);
+        letter-spacing: 1px;
+        animation: pulseBurst 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .word-burst.b2 {
+        top: 60%;
+        left: 70%;
+        color: var(--cyan);
+        transform: rotate(10deg);
+        animation-delay: 0.6s;
+        font-size: 14px;
+      }
+      .word-burst.b1 {
+        top: 14%;
+        left: 62%;
+        font-size: 20px;
+      }
+      @keyframes pulseBurst {
+        0%,
+        100% {
+          transform: rotate(-8deg) scale(1);
+          opacity: 0.6;
+        }
+        50% {
+          transform: rotate(-6deg) scale(1.12);
+          opacity: 1;
+        }
+      }
+
+      .title-wrap {
+        margin-top: 30px;
+      }
+      h1.mainTitle {
+        font-family: "Archivo Black", sans-serif;
+        font-size: clamp(34px, 6vw, 52px);
+        line-height: 0.92;
+        letter-spacing: -1px;
+        position: relative;
+        color: var(--paper);
+      }
+      h1.mainTitle .glitchText {
+        position: relative;
+        display: inline-block;
+      }
+      h1.mainTitle .glitchText::before,
+      h1.mainTitle .glitchText::after {
+        content: attr(data-text);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        overflow: hidden;
+        clip-path: inset(0 0 0 0);
+      }
+      h1.mainTitle .glitchText::before {
+        color: var(--cyan);
+        z-index: -1;
+        animation: glitchShift 5s infinite steps(2, jump-none);
+      }
+      h1.mainTitle .glitchText::after {
+        color: var(--pink);
+        z-index: -2;
+        animation: glitchShift 5s infinite steps(2, jump-none) reverse;
+      }
+      @keyframes glitchShift {
+        0%,
+        88% {
+          transform: translate(0, 0);
+          clip-path: inset(0 0 0 0);
+        }
+        89% {
+          transform: translate(-3px, 2px);
+          clip-path: inset(10% 0 60% 0);
+        }
+        91% {
+          transform: translate(3px, -2px);
+          clip-path: inset(60% 0 5% 0);
+        }
+        93% {
+          transform: translate(-2px, 1px);
+          clip-path: inset(30% 0 40% 0);
+        }
+        95%,
+        100% {
+          transform: translate(0, 0);
+          clip-path: inset(0 0 0 0);
+        }
+      }
+
+      .tagline {
+        font-size: 13.5px;
+        max-width: 300px;
+        opacity: 0.85;
+        margin-top: 14px;
+        line-height: 1.5;
+      }
+
+      .dim-readout {
+        font-size: 11px;
+        letter-spacing: 2px;
+        opacity: 0.75;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dim-readout .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--yellow);
+        box-shadow: 0 0 8px var(--yellow);
+        animation: blink 1.6s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      /* jagged panel divider shards floating */
+      .shard {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.08);
+        clip-path: polygon(50% 0, 100% 38%, 78% 100%, 10% 82%);
+      }
+      .shard.s1 {
+        width: 70px;
+        height: 70px;
+        top: 8%;
+        right: -10px;
+        animation: floaty 6s ease-in-out infinite;
+      }
+      .shard.s2 {
+        width: 40px;
+        height: 40px;
+        bottom: 14%;
+        right: 22px;
+        background: rgba(0, 229, 255, 0.14);
+        animation: floaty 5s ease-in-out infinite reverse;
+      }
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(12deg);
+        }
+      }
+
+      /* ===================== RIGHT — FORM PANEL ===================== */
+      .panel-form {
+        position: relative;
+        padding: 40px 40px 32px;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .tabs {
+        display: flex;
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 26px;
+        background: #fff;
+      }
+      .tabs button {
+        flex: 1;
+        background: none;
+        border: none;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: 1.5px;
+        padding: 11px 6px;
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+        color: var(--ink);
+        transition: color 0.35s ease;
+      }
+      .tabs button.active {
+        color: #fff;
+      }
+      .tab-glide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 50%;
+        background: var(--dim-accent);
+        z-index: 1;
+        transition:
+          transform 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+          background 1s ease;
+      }
+      .rig[data-mode="signup"] .tab-glide {
+        transform: translateX(100%);
+      }
+
+      .formzone {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .formzone form {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition: opacity 0.35s ease;
+      }
+
+      .formzone form.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .field {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .field label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #6b6272;
+      }
+      .field input {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 15px;
+        padding: 10px 4px 9px;
+        border: none;
+        border-bottom: 3px solid var(--ink);
+        background: transparent;
+        outline: none;
+        color: var(--ink);
+        transition:
+          border-color 0.3s ease,
+          transform 0.15s ease;
+      }
+      .field input::placeholder {
+        color: #bcb4c2;
+      }
+      .field input:focus {
+        border-color: var(--dim-accent);
+        transform: translateX(2px);
+      }
+      .field.err input {
+        border-color: #e6193c;
+      }
+      .field .msg {
+        font-size: 10.5px;
+        min-height: 18px;
+        line-height: 1.3;
+        color: #e6193c;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+
+      .field input {
+        width: 100%;
+      }
+
+      .go-btn {
+        margin-top: 12px;
+        align-self: flex-start;
+        flex-shrink: 0;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 15px;
+        letter-spacing: 1px;
+        color: #fff;
+        background: var(--ink);
+        border: none;
+        padding: 13px 28px;
+        cursor: pointer;
+        clip-path: polygon(6% 0, 100% 0, 94% 100%, 0% 100%);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.18s ease,
+          background 0.5s ease;
+      }
+      .go-btn:hover {
+        transform: translate(-2px, -2px);
+      }
+      .go-btn:active {
+        transform: translate(1px, 1px);
+      }
+      .go-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--dim-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        z-index: -1;
+        transition: transform 0.35s ease;
+      }
+      .go-btn:hover::after {
+        transform: scaleX(1);
+      }
+
+      .swap-line {
+        margin-top: 16px;
+        font-size: 12px;
+        color: #6b6272;
+      }
+      .swap-line button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--dim-accent);
+        text-decoration: underline;
+        font-size: 12px;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* ===================== DIMENSION JUMP TRANSITION ===================== */
+      .shatter-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        pointer-events: none;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        opacity: 0;
+      }
+      .shatter-veil.active {
+        opacity: 1;
+      }
+      .shard-tile {
+        background: var(--dim-accent2);
+        clip-path: polygon(10% 0, 100% 5%, 90% 100%, 0 95%);
+        transform: scale(0);
+        opacity: 0;
+      }
+      .shatter-veil.active .shard-tile {
+        animation: shardIn 0.55s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+      }
+      @keyframes shardIn {
+        0% {
+          transform: scale(0) rotate(0deg);
+          opacity: 0;
+        }
+        45% {
+          transform: scale(1.15) rotate(8deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 0;
+        }
+      }
+
+      .rgb-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 41;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        opacity: 0;
+      }
+      .rgb-flash.active {
+        animation: rgbFlash var(--glitch-speed) steps(3, jump-none);
+      }
+      @keyframes rgbFlash {
+        0% {
+          opacity: 0;
+          box-shadow: none;
+        }
+        20% {
+          opacity: 1;
+          box-shadow:
+            inset 8px 0 0 var(--pink),
+            inset -8px 0 0 var(--cyan);
+        }
+        50% {
+          opacity: 1;
+          box-shadow:
+            inset -6px 4px 0 var(--yellow),
+            inset 6px -4px 0 var(--violet);
+        }
+        80% {
+          opacity: 0.6;
+          box-shadow: inset 2px 0 0 var(--cyan);
+        }
+        100% {
+          opacity: 0;
+          box-shadow: none;
+        }
+      }
+
+      .rig.jumping .brand,
+      .rig.jumping .panel-form {
+        animation: jumpShake var(--glitch-speed) both;
+      }
+      @keyframes jumpShake {
+        0% {
+          filter: none;
+        }
+        30% {
+          filter: hue-rotate(40deg) saturate(2);
+          transform: translateX(-6px) skewX(2deg);
+        }
+        55% {
+          filter: hue-rotate(-30deg) saturate(1.6);
+          transform: translateX(5px) skewX(-2deg);
+        }
+        80% {
+          filter: hue-rotate(10deg);
+          transform: translateX(-2px);
+        }
+        100% {
+          filter: none;
+          transform: none;
+        }
+      }
+
+      .formzone form.enter {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      @keyframes formIn {
+        0% {
+          opacity: 0;
+          transform: translateY(14px) scale(0.97);
+          filter: blur(3px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+      .formzone form.leave {
+        animation: formOut 0.3s ease both;
+      }
+      @keyframes formOut {
+        to {
+          opacity: 0;
+          transform: translateY(-10px) scale(0.98);
+          filter: blur(3px);
+        }
+      }
+
+      /* success state */
+      .success {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        background: rgba(245, 238, 224, 0.98);
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        padding: 30px;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.9);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s cubic-bezier(0.3, 1.5, 0.4, 1);
+      }
+      .success.show {
+        opacity: 1;
+        pointer-events: all;
+        transform: scale(1);
+      }
+      .success h2 {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 30px;
+        color: var(--ink);
+      }
+      .success p {
+        font-size: 13px;
+        color: #6b6272;
+        max-width: 260px;
+      }
+      .success .ring {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 4px solid var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: ringPop 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+      }
+      @keyframes ringPop {
+        0% {
+          transform: scale(0) rotate(-90deg);
+        }
+        100% {
+          transform: scale(1) rotate(0);
+        }
+      }
+      .success .ring::after {
+        content: "";
+        width: 26px;
+        height: 14px;
+        border-left: 4px solid var(--ink);
+        border-bottom: 4px solid var(--ink);
+        transform: rotate(-45deg) translate(1px, -2px);
+      }
+      .success .back-btn {
+        margin-top: 8px;
+        background: none;
+        border: 2px solid var(--ink);
+        padding: 9px 18px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 11.5px;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+      .success .back-btn:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      @media (max-width: 720px) {
+        .rig {
+          display: flex;
+          flex-direction: column;
+          width: min(96vw, 540px);
+          height: auto;
+          max-height: 95vh;
+          overflow: auto;
+        }
+
+        .brand {
+          clip-path: none;
+        }
+
+        .panel-form {
+          min-height: 460px;
+        }
+
+        .formzone {
+          min-height: 360px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        textarea:-webkit-autofill,
+        select:-webkit-autofill {
+          -webkit-text-fill-color: var(--ink);
+
+          transition: background-color 9999s ease-in-out 0s;
+
+          -webkit-box-shadow: 0 0 0px 1000px transparent inset;
+
+          box-shadow: 0 0 0px 1000px transparent inset;
+
+          caret-color: var(--ink);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" id="bg"></div>
+    <div class="portal-lines" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g stroke="white" stroke-width="0.4" opacity="0.5">
+          <!-- radiating spokes -->
+          <line x1="100" y1="100" x2="100" y2="0" />
+          <line x1="100" y1="100" x2="141" y2="12" />
+          <line x1="100" y1="100" x2="176" y2="41" />
+          <line x1="100" y1="100" x2="197" y2="82" />
+          <line x1="100" y1="100" x2="197" y2="118" />
+          <line x1="100" y1="100" x2="176" y2="159" />
+          <line x1="100" y1="100" x2="141" y2="188" />
+          <line x1="100" y1="100" x2="100" y2="200" />
+          <line x1="100" y1="100" x2="59" y2="188" />
+          <line x1="100" y1="100" x2="24" y2="159" />
+          <line x1="100" y1="100" x2="3" y2="118" />
+          <line x1="100" y1="100" x2="3" y2="82" />
+          <line x1="100" y1="100" x2="24" y2="41" />
+          <line x1="100" y1="100" x2="59" y2="12" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="stage">
+      <div class="rig" id="rig" data-mode="signin">
+        <!-- shatter transition overlays -->
+        <div class="shatter-veil" id="shatterVeil"></div>
+        <div class="rgb-flash" id="rgbFlash"></div>
+
+        <div class="brand">
+          <div class="shard s1"></div>
+          <div class="shard s2"></div>
+          <span class="word-burst b1">ZWWP!</span>
+          <span class="word-burst b2">KRRK-TZT</span>
+
+          <div>
+            <div class="glyph">
+              EARTH&#8209;<span id="dimNumber">1610</span> // ACCESS NODE
+            </div>
+            <div class="title-wrap">
+              <h1 class="mainTitle">
+                <span class="glitchText" data-text="NEXUS" id="glitchTitle"
+                  >NEXUS</span
+                ><br />
+                PORTAL
+              </h1>
+            </div>
+            <p class="tagline" id="taglineText">
+              Every login is a different you, in a different reality. Pick the
+              one that fits.
+            </p>
+          </div>
+
+          <div class="dim-readout">
+            <span class="dot"></span>
+            <span id="dimStatus">STABLE DIMENSION LOCK</span>
+          </div>
+        </div>
+
+        <div class="panel-form">
+          <div class="tabs">
+            <div class="tab-glide" id="tabGlide"></div>
+            <button type="button" id="tabSignin" class="active">SIGN IN</button>
+            <button type="button" id="tabSignup">NEW ARRIVAL</button>
+          </div>
+
+          <div class="formzone" id="formzone">
+            <form id="formSignin" class="enter" novalidate>
+              <div class="field" id="f-si-email">
+                <label for="si-email">Callsign / Email</label>
+                <input
+                  id="si-email"
+                  type="text"
+                  placeholder="you@dimension.net"
+                  autocomplete="username"
+                />
+                <div class="msg"></div>
+              </div>
+              <div class="field" id="f-si-pass">
+                <label for="si-pass">Passphrase</label>
+                <input
+                  id="si-pass"
+                  type="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                />
+                <div class="msg"></div>
+              </div>
+              <button type="submit" class="go-btn">JUMP IN &rarr;</button>
+              <p class="swap-line">
+                First time crossing over?
+                <button type="button" data-go="signup">Open a portal</button>
+              </p>
+            </form>
+
+            <form id="formSignup" class="hide" novalidate>
+              <div class="field" id="f-su-name">
+                <label for="su-name">Alias</label>
+                <input
+                  id="su-name"
+                  type="text"
+                  placeholder="What do they call you here"
+                  autocomplete="name"
+                />
+                <div class="msg"></div>
+              </div>
+              <div class="field" id="f-su-email">
+                <label for="su-email">Email</label>
+                <input
+                  id="su-email"
+                  type="text"
+                  placeholder="you@dimension.net"
+                  autocomplete="email"
+                />
+                <div class="msg"></div>
+              </div>
+              <div class="field" id="f-su-pass">
+                <label for="su-pass">Set Passphrase</label>
+                <input
+                  id="su-pass"
+                  type="password"
+                  placeholder="min. 8 characters"
+                  autocomplete="new-password"
+                />
+                <div class="msg"></div>
+              </div>
+              <button type="submit" class="go-btn">OPEN PORTAL &rarr;</button>
+              <p class="swap-line">
+                Already stabilized here?
+                <button type="button" data-go="signin">Sign in instead</button>
+              </p>
+            </form>
+
+            <div class="success" id="success">
+              <div class="ring"></div>
+              <h2 id="successTitle">YOU'RE IN</h2>
+              <p id="successMsg">
+                Dimension lock stable. Redirecting you through the portal now.
+              </p>
+              <button class="back-btn" id="backBtn">BACK TO NODE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const rig = document.getElementById("rig");
+        const bg = document.getElementById("bg");
+        const tabSignin = document.getElementById("tabSignin");
+        const tabSignup = document.getElementById("tabSignup");
+        const formSignin = document.getElementById("formSignin");
+        const formSignup = document.getElementById("formSignup");
+        const shatterVeil = document.getElementById("shatterVeil");
+        const rgbFlash = document.getElementById("rgbFlash");
+        const dimNumber = document.getElementById("dimNumber");
+        const dimStatus = document.getElementById("dimStatus");
+        const taglineText = document.getElementById("taglineText");
+        const successEl = document.getElementById("success");
+        const successTitle = document.getElementById("successTitle");
+        const successMsg = document.getElementById("successMsg");
+        const backBtn = document.getElementById("backBtn");
+
+        // build shard grid for the shatter veil (24 tiles)
+        for (let i = 0; i < 24; i++) {
+          const d = document.createElement("div");
+          d.className = "shard-tile";
+          d.style.animationDelay = Math.random() * 0.12 + "s";
+          shatterVeil.appendChild(d);
+        }
+
+        const dims = {
+          signin: {
+            num: "1610",
+            status: "STABLE DIMENSION LOCK",
+            tag: "Every login is a different you, in a different reality. Pick the one that fits.",
+            accent: "#ff2e88",
+            accent2: "#00e5ff",
+          },
+          signup: {
+            num: "42",
+            status: "NEW BRANCH DETECTED",
+            tag: "You don't exist here yet. Let's fracture off a timeline that does.",
+            accent: "#00e5ff",
+            accent2: "#ffe600",
+          },
+        };
+
+        let mode = "signin";
+        let jumping = false;
+
+        function setActiveTab(next) {
+          tabSignin.classList.toggle("active", next === "signin");
+          tabSignup.classList.toggle("active", next === "signup");
+        }
+
+        function swapForms(next) {
+          const leaving = next === "signin" ? formSignup : formSignin;
+          const entering = next === "signin" ? formSignin : formSignup;
+
+          leaving.classList.remove("enter");
+          leaving.classList.add("leave");
+
+          setTimeout(() => {
+            leaving.classList.add("hide");
+
+            entering.classList.remove("hide");
+            entering.classList.remove("enter");
+
+            void entering.offsetWidth;
+
+            entering.classList.add("enter");
+          }, 260);
+        }
+
+        function jumpTo(next) {
+          if (jumping || next === mode) return;
+          jumping = true;
+          mode = next;
+          const d = dims[next];
+
+          rig.dataset.mode = next;
+          rig.classList.add("jumping");
+          shatterVeil.classList.add("active");
+          rgbFlash.classList.add("active");
+
+          document.documentElement.style.setProperty("--dim-accent", d.accent);
+          document.documentElement.style.setProperty(
+            "--dim-accent2",
+            d.accent2,
+          );
+
+          setActiveTab(next);
+          swapForms(next);
+
+          setTimeout(() => {
+            dimNumber.textContent = d.num;
+            dimStatus.textContent = d.status;
+            taglineText.style.opacity = 0;
+            setTimeout(() => {
+              taglineText.textContent = d.tag;
+              taglineText.style.transition = "opacity .4s ease";
+              taglineText.style.opacity = 1;
+            }, 180);
+          }, 180);
+
+          setTimeout(() => {
+            rig.classList.remove("jumping");
+            shatterVeil.classList.remove("active");
+            rgbFlash.classList.remove("active");
+            jumping = false;
+          }, 620);
+        }
+
+        tabSignin.addEventListener("click", () => jumpTo("signin"));
+        tabSignup.addEventListener("click", () => jumpTo("signup"));
+        document.querySelectorAll("[data-go]").forEach((btn) => {
+          btn.addEventListener("click", () => jumpTo(btn.dataset.go));
+        });
+
+        function showFieldError(fieldId, message) {
+          const el = document.getElementById(fieldId);
+          el.classList.add("err");
+          el.querySelector(".msg").textContent = message;
+        }
+        function clearFieldError(fieldId) {
+          const el = document.getElementById(fieldId);
+          el.classList.remove("err");
+          el.querySelector(".msg").textContent = "";
+        }
+
+        function validEmail(v) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        }
+
+        function celebrate(title, msg) {
+          successTitle.textContent = title;
+          successMsg.textContent = msg;
+          successEl.classList.add("show");
+        }
+
+        backBtn.addEventListener("click", () => {
+          successEl.classList.remove("show");
+        });
+
+        formSignin.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearFieldError("f-si-email");
+          clearFieldError("f-si-pass");
+          const email = document.getElementById("si-email").value.trim();
+          const pass = document.getElementById("si-pass").value;
+          let ok = true;
+          if (!validEmail(email)) {
+            showFieldError(
+              "f-si-email",
+              "Give a real coordinate — needs an @ and a domain.",
+            );
+            ok = false;
+          }
+          if (pass.length < 4) {
+            showFieldError(
+              "f-si-pass",
+              "Passphrase is too short to hold a dimension open.",
+            );
+            ok = false;
+          }
+          if (!ok) return;
+          celebrate(
+            "YOU'RE IN",
+            "Dimension lock stable. Redirecting you through the portal now.",
+          );
+        });
+
+        formSignup.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearFieldError("f-su-name");
+          clearFieldError("f-su-email");
+          clearFieldError("f-su-pass");
+          const name = document.getElementById("su-name").value.trim();
+          const email = document.getElementById("su-email").value.trim();
+          const pass = document.getElementById("su-pass").value;
+          let ok = true;
+          if (name.length < 2) {
+            showFieldError(
+              "f-su-name",
+              "Every arrival needs a name on the ledger.",
+            );
+            ok = false;
+          }
+          if (!validEmail(email)) {
+            showFieldError(
+              "f-su-email",
+              "Give a real coordinate — needs an @ and a domain.",
+            );
+            ok = false;
+          }
+          if (pass.length < 8) {
+            showFieldError(
+              "f-su-pass",
+              "8 characters minimum — this timeline needs to hold.",
+            );
+            ok = false;
+          }
+          if (!ok) return;
+          celebrate(
+            "WELCOME, " + name.toUpperCase(),
+            "A new branch just opened. This dimension is yours now.",
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>
